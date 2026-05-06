@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupProjectModal();
   setupTypewriter();
   setupTerminal();
+  setupDashboardClouds();
   setupCopyEmail();
   setupRevealAnimations();
   setupActiveSection();
@@ -355,6 +356,57 @@ function setupTerminal() {
   }, { threshold: 0.35 });
 
   observer.observe(output.closest(".terminal-window"));
+}
+
+function setupDashboardClouds() {
+  const dashboard = document.querySelector(".dashboard");
+  const clouds = document.querySelectorAll(".metric-card");
+  const hasReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+
+  if (!dashboard || clouds.length === 0 || hasReducedMotion || isTouchDevice) {
+    return;
+  }
+
+  function resetClouds() {
+    clouds.forEach((cloud) => {
+      cloud.style.setProperty("--cloud-x", "0px");
+      cloud.style.setProperty("--cloud-y", "0px");
+      cloud.style.setProperty("--cloud-scale", "1");
+    });
+  }
+
+  dashboard.addEventListener("mousemove", (event) => {
+    clouds.forEach((cloud) => {
+      const rect = cloud.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const deltaX = centerX - event.clientX;
+      const deltaY = centerY - event.clientY;
+      const distance = Math.hypot(deltaX, deltaY);
+      const influenceRadius = 260;
+
+      if (distance > influenceRadius) {
+        cloud.style.setProperty("--cloud-x", "0px");
+        cloud.style.setProperty("--cloud-y", "0px");
+        cloud.style.setProperty("--cloud-scale", "1");
+        return;
+      }
+
+      const force = (1 - distance / influenceRadius) ** 1.35;
+      const angle = Math.atan2(deltaY, deltaX);
+      const offset = 34 * force;
+      const x = Math.cos(angle) * offset;
+      const y = Math.sin(angle) * offset;
+
+      cloud.style.setProperty("--cloud-x", `${x.toFixed(2)}px`);
+      cloud.style.setProperty("--cloud-y", `${y.toFixed(2)}px`);
+      cloud.style.setProperty("--cloud-scale", `${(1 + force * 0.025).toFixed(3)}`);
+    });
+  });
+
+  dashboard.addEventListener("mouseleave", resetClouds);
+  window.addEventListener("blur", resetClouds);
 }
 
 function createTerminalLine(log) {
