@@ -70,9 +70,19 @@
           </div>
 
           <div class="avatar-frame">
-            <span class="avatar-glow" aria-hidden="true"></span>
-            <img class="octocat-avatar" id="octocat-avatar" src="assets/img/octocat.png" alt="Octocat personalizado de Gustavo Salton" loading="lazy">
-            <div class="avatar-fallback" aria-hidden="true">GS</div>
+            <div class="avatar-inner">
+              <div class="avatar-side avatar-front">
+                <span class="avatar-glow" aria-hidden="true"></span>
+                <img class="octocat-avatar" id="octocat-avatar" src="assets/img/octocat.png" alt="Octocat personalizado de Gustavo Salton" loading="lazy">
+                <div class="avatar-fallback" aria-hidden="true">GS</div>
+              </div>
+              <div class="avatar-side avatar-back" aria-label="Espaço reservado para foto de Gustavo Salton">
+                <div class="profile-photo-placeholder" aria-hidden="true">
+                  <span>Foto</span>
+                  <strong>Gustavo Salton</strong>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="xp-panel" aria-label="Progresso até o próximo nível">
@@ -119,7 +129,7 @@
       <div class="container">
         <div class="section-heading reveal">
           <p class="eyebrow">Status atual</p>
-          <h2 id="dashboard-title">Dashboard pessoal</h2>
+          <h2 id="dashboard-title">Mapa de Evolução</h2>
         </div>
 
         <div class="metrics-grid">
@@ -153,6 +163,18 @@
             <h3>Objetivo</h3>
             <p>Evoluir como full stack e analista de sistemas</p>
           </article>
+        </div>
+
+        <div class="photo-reserve reveal" aria-label="Espaços reservados para fotos de Gustavo Salton">
+          <div class="photo-slot photo-slot-main" aria-label="Espaço reservado para foto principal">
+            <span aria-hidden="true">GS</span>
+          </div>
+          <div class="photo-slot" aria-label="Espaço reservado para foto complementar">
+            <span aria-hidden="true">01</span>
+          </div>
+          <div class="photo-slot" aria-label="Espaço reservado para foto complementar">
+            <span aria-hidden="true">02</span>
+          </div>
         </div>
       </div>
     </section>
@@ -241,49 +263,64 @@
           <h2 id="skills-title">Habilidades técnicas</h2>
         </div>
 
-        <div class="skill-grid">
-          <article class="skill-card reveal">
-            <h3>Front-end</h3>
-            <ul class="tag-list" aria-label="Skills de front-end">
-              <li><strong>HTML</strong><span>Estrutura semântica e acessível.</span></li>
-              <li><strong>CSS</strong><span>Layouts modernos, responsivos e organizados.</span></li>
-              <li><strong>JavaScript</strong><span>Interações, DOM e regras no navegador.</span></li>
-              <li><strong>Responsividade</strong><span>Interfaces adaptáveis para diferentes telas.</span></li>
-              <li><strong>UI/UX</strong><span>Telas funcionais, claras e agradáveis de usar.</span></li>
+        <div class="skill-tree reveal" aria-label="Árvore de habilidades técnicas">
+          <div class="skill-tree-core">
+            <span>Core</span>
+            <h3>Full Stack em evolução</h3>
+            <p>Base prática para criar sistemas, automações e fluxos de dados.</p>
+          </div>
+
+          <article class="skill-branch skill-branch-front">
+            <div class="skill-branch-title">
+              <span>Interface</span>
+              <h3>Front-end</h3>
+            </div>
+            <ul class="skill-nodes" aria-label="Skills de front-end">
+              <li class="skill-node" tabindex="0"><strong>HTML</strong><span>Estrutura semântica e acessível.</span></li>
+              <li class="skill-node" tabindex="0"><strong>CSS</strong><span>Layouts responsivos e identidade visual.</span></li>
+              <li class="skill-node" tabindex="0"><strong>JavaScript</strong><span>Interações, DOM e regras no navegador.</span></li>
+              <li class="skill-node" tabindex="0"><strong>UI/UX</strong><span>Telas claras, funcionais e fáceis de usar.</span></li>
             </ul>
           </article>
 
-          <article class="skill-card reveal">
-            <h3>Back-end</h3>
-            <ul class="tag-list" aria-label="Skills de back-end">
-              <li><strong>PHP</strong><span>Sistemas web com regras de negócio.</span></li>
-              <li><strong>Python</strong><span>Scripts, automações e processamento de dados.</span></li>
-              <li><strong>APIs</strong><span>Integração entre sistemas e serviços.</span></li>
-              <li><strong>Autenticação</strong><span>Controle de acesso e sessões.</span></li>
-              <li><strong>Validação de dados</strong><span>Consistência e segurança nas entradas.</span></li>
+          <article class="skill-branch skill-branch-back">
+            <div class="skill-branch-title">
+              <span>Sistemas</span>
+              <h3>Back-end</h3>
+            </div>
+            <ul class="skill-nodes" aria-label="Skills de back-end">
+              <li class="skill-node" tabindex="0"><strong>PHP</strong><span>Regras de negócio para sistemas web.</span></li>
+              <li class="skill-node" tabindex="0"><strong>Python</strong><span>Scripts, automações e processamento de dados.</span></li>
+              <li class="skill-node" tabindex="0"><strong>APIs</strong><span>Integração entre serviços e ferramentas.</span></li>
+              <li class="skill-node" tabindex="0"><strong>Autenticação</strong><span>Controle de acesso, sessões e validações.</span></li>
             </ul>
           </article>
 
-          <article class="skill-card reveal">
-            <h3>Banco de Dados</h3>
-            <ul class="tag-list" aria-label="Skills de banco de dados">
-              <li><strong>MySQL</strong><span>Criação e manutenção de bases relacionais.</span></li>
-              <li><strong>SQL</strong><span>Consultas, filtros, junções e agregações.</span></li>
-              <li><strong>Modelagem</strong><span>Estruturação de tabelas e relações.</span></li>
-              <li><strong>Relatórios</strong><span>Organização de dados para tomada de decisão.</span></li>
+          <article class="skill-branch skill-branch-data">
+            <div class="skill-branch-title">
+              <span>Dados</span>
+              <h3>Banco de Dados</h3>
+            </div>
+            <ul class="skill-nodes" aria-label="Skills de banco de dados">
+              <li class="skill-node" tabindex="0"><strong>MySQL</strong><span>Criação e manutenção de bases relacionais.</span></li>
+              <li class="skill-node" tabindex="0"><strong>SQL</strong><span>Consultas, filtros, junções e agregações.</span></li>
+              <li class="skill-node" tabindex="0"><strong>Modelagem</strong><span>Estruturação de tabelas e relações.</span></li>
+              <li class="skill-node" tabindex="0"><strong>Relatórios</strong><span>Dados organizados para tomada de decisão.</span></li>
             </ul>
           </article>
 
-          <article class="skill-card reveal">
-            <h3>Automação e Integrações</h3>
-            <ul class="tag-list" aria-label="Skills de automação e integrações">
-              <li><strong>Selenium</strong><span>Automação de navegação e tarefas web.</span></li>
-              <li><strong>Jira</strong><span>Abertura e acompanhamento de chamados.</span></li>
-              <li><strong>SharePoint</strong><span>Leitura e integração com arquivos corporativos.</span></li>
-              <li><strong>Google Sheets</strong><span>Sincronização e atualização de dados.</span></li>
-              <li><strong>WhatsApp Web</strong><span>Envio automatizado de alertas.</span></li>
-              <li><strong>SMTP</strong><span>Envio automático de e-mails.</span></li>
-              <li><strong>CSV/XLSX</strong><span>Processamento e comparação de planilhas.</span></li>
+          <article class="skill-branch skill-branch-auto">
+            <div class="skill-branch-title">
+              <span>Operação</span>
+              <h3>Automação</h3>
+            </div>
+            <ul class="skill-nodes" aria-label="Skills de automação e integrações">
+              <li class="skill-node" tabindex="0"><strong>Selenium</strong><span>Automação de navegação e rotinas web.</span></li>
+              <li class="skill-node" tabindex="0"><strong>Jira</strong><span>Abertura e acompanhamento de chamados.</span></li>
+              <li class="skill-node" tabindex="0"><strong>SharePoint</strong><span>Leitura e integração com arquivos corporativos.</span></li>
+              <li class="skill-node" tabindex="0"><strong>Sheets</strong><span>Sincronização e atualização de dados.</span></li>
+              <li class="skill-node" tabindex="0"><strong>SMTP</strong><span>Envio automático de e-mails e relatórios.</span></li>
+              <li class="skill-node" tabindex="0"><strong>CSV/XLSX</strong><span>Processamento e comparação de planilhas.</span></li>
             </ul>
           </article>
         </div>
