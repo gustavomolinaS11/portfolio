@@ -62,28 +62,3 @@ O Player Profile está preparado para carregar o Octocat em:
 ```text
 assets/img/octocat.png
 ```
-
-Se a imagem ainda não existir, o layout usa um fallback visual com as iniciais `GS`.
-
-## Como executar localmente
-
-Abra o arquivo `index.html` diretamente no navegador.
-
-Também é possível usar uma extensão como Live Server, mas não é obrigatório. O projeto não depende de frameworks, bibliotecas externas ou servidor local.
-
-## Como hospedar no GitHub Pages
-
-1. Crie um repositório no GitHub.
-2. Envie todos os arquivos da pasta `portfolio-gustavo` para o repositório.
-3. Acesse `Settings > Pages`.
-4. Em `Build and deployment`, selecione a branch `main`.
-5. Escolha a pasta `/root`.
-6. Salve e acesse o link gerado pelo GitHub Pages.
-
-## Próximos refinamentos sugeridos
-
-- Substituir os links e contatos temporários pelos dados reais.
-- Adicionar currículo real em PDF dentro de `assets/curriculo/`.
-- Colocar o arquivo real do Octocat em `assets/img/octocat.png`.
-- Criar capturas dos projetos ou mockups próprios.
-- Ajustar contraste fino e ritmo visual após testar em telas reais.
